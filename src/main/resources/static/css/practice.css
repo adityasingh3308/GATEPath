@@ -2094,3 +2094,556 @@ body.dark .practice-page .answer-result.result-incorrect {
         width: 100%;
     }
 }
+/* =========================================================
+   GATEPath PREMIUM COMPONENT DESIGN
+   Topic Cards + Sidebar + Progress + Question Palette
+========================================================= */
+
+/* -----------------------------------------
+   TOPIC COVERAGE CARDS
+----------------------------------------- */
+
+.practice-page .gp-topic-item {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 65px;
+    padding: 13px 16px;
+    border: 1px solid var(--practice-border);
+    border-radius: 13px;
+    background:
+        linear-gradient(
+            115deg,
+            var(--practice-surface),
+            var(--practice-bg)
+        );
+    transition: all .25s ease;
+}
+
+.practice-page .gp-topic-item::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -35px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--practice-soft);
+    opacity: .55;
+    transition: transform .3s ease;
+}
+
+.practice-page .gp-topic-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--practice-primary);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, .10);
+}
+
+.practice-page .gp-topic-item:hover::after {
+    transform: scale(1.5);
+}
+
+.practice-page .gp-topic-icon {
+    position: relative;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border: 1px solid rgba(124, 131, 255, .2);
+    border-radius: 11px;
+    background: linear-gradient(
+        145deg,
+        rgba(124, 131, 255, .22),
+        rgba(124, 131, 255, .07)
+    );
+    color: var(--practice-primary);
+    font-size: 14px;
+    box-shadow: 0 3px 9px rgba(99, 102, 241, .08);
+}
+
+.practice-page .gp-topic-name {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .05px;
+}
+
+.practice-page .gp-topic-check {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, .12);
+    color: #22a06b;
+    font-size: 10px;
+}
+
+
+/* -----------------------------------------
+   SIDEBAR PREMIUM CARDS
+----------------------------------------- */
+
+.practice-page .sidebar-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 22px;
+    border: 1px solid var(--practice-border);
+    border-radius: 19px;
+    background:
+        linear-gradient(
+            145deg,
+            var(--practice-surface),
+            var(--practice-bg)
+        );
+    box-shadow: 0 7px 24px rgba(0, 0, 0, .055);
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.practice-page .sidebar-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -65px;
+    right: -65px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--practice-soft);
+    opacity: .65;
+    pointer-events: none;
+}
+
+.practice-page .sidebar-card:hover {
+    border-color: rgba(139, 145, 255, .45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .09);
+    transform: translateY(-2px);
+}
+
+
+/* -----------------------------------------
+   SIDEBAR ICON DESIGN
+----------------------------------------- */
+
+.practice-page .gp-sidebar-heading {
+    position: relative;
+    z-index: 1;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.practice-page .gp-sidebar-icon {
+    position: relative;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(139, 145, 255, .25);
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        rgba(124, 131, 255, .24),
+        rgba(124, 131, 255, .08)
+    );
+    color: var(--practice-primary);
+    font-size: 17px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, .08);
+}
+
+.practice-page .gp-sidebar-heading h2 {
+    font-size: 14px;
+    font-weight: 850;
+    letter-spacing: -.2px;
+}
+
+.practice-page .gp-sidebar-heading p {
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+
+/* -----------------------------------------
+   PROGRESS CARD
+----------------------------------------- */
+
+.practice-page .progress-card {
+    padding: 23px;
+}
+
+.practice-page .progress-card .summary-item {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.practice-page .progress-card .summary-item strong {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.practice-page .progress-track {
+    position: relative;
+    z-index: 1;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--practice-border);
+}
+
+.practice-page .progress-fill {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #6366f1,
+        #a78bfa
+    );
+    box-shadow: 0 0 12px rgba(139, 145, 255, .3);
+}
+
+.practice-page .progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .35),
+        transparent
+    );
+    animation: gpProgressShimmer 2.2s infinite;
+}
+
+@keyframes gpProgressShimmer {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.practice-page .progress-caption {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.practice-page .gp-sidebar-divider {
+    margin: 21px 0 17px;
+    opacity: .8;
+}
+
+.practice-page .gp-mini-stat {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    font-size: 12px;
+}
+
+.practice-page .gp-mini-stat > span {
+    gap: 9px;
+}
+
+.practice-page .gp-mini-stat > span i {
+    display: grid;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(34, 197, 94, .12);
+    color: #22a06b;
+}
+
+.practice-page .gp-mini-stat:nth-of-type(3) > span i {
+    background: rgba(239, 68, 68, .12);
+    color: #ef6464;
+}
+
+.practice-page .gp-mini-stat strong {
+    font-size: 15px;
+    font-weight: 850;
+}
+
+
+/* -----------------------------------------
+   QUESTION PALETTE
+----------------------------------------- */
+
+.practice-page .question-navigator-card {
+    padding: 23px;
+}
+
+.practice-page .gp-question-palette {
+    position: relative;
+    z-index: 1;
+    gap: 9px;
+}
+
+.practice-page .gp-palette-button {
+    position: relative;
+    min-height: 42px;
+    border: 1px solid var(--practice-border);
+    border-radius: 11px;
+    background: var(--practice-bg);
+    color: var(--practice-text);
+    font-size: 12px;
+    font-weight: 850;
+    transition: all .2s ease;
+}
+
+.practice-page .gp-palette-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--practice-primary);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, .12);
+}
+
+.practice-page .gp-palette-button.is-current {
+    border-color: var(--practice-primary);
+    background: linear-gradient(
+        145deg,
+        #818cf8,
+        #6366f1
+    );
+    color: #fff;
+    box-shadow: 0 5px 13px rgba(99, 102, 241, .27);
+}
+
+.practice-page .gp-palette-button.is-attempted:not(.is-correct):not(.is-incorrect):not(.is-current) {
+    border-color: rgba(99, 102, 241, .4);
+    background: var(--practice-soft);
+    color: var(--practice-primary);
+}
+
+.practice-page .gp-palette-button.is-correct:not(.is-current) {
+    border-color: #42ad77;
+    background: var(--practice-green-bg);
+    color: var(--practice-green);
+}
+
+.practice-page .gp-palette-button.is-incorrect:not(.is-current) {
+    border-color: #df7777;
+    background: var(--practice-red-bg);
+    color: var(--practice-red);
+}
+
+
+/* -----------------------------------------
+   QUESTION PALETTE LEGEND
+----------------------------------------- */
+
+.practice-page .gp-palette-legend {
+    position: relative;
+    z-index: 1;
+    gap: 12px;
+    margin-top: 21px;
+    padding-top: 17px;
+    border-top: 1px solid var(--practice-border);
+}
+
+.practice-page .gp-palette-legend > span {
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.practice-page .legend-dot {
+    width: 10px;
+    height: 10px;
+    flex-basis: 10px;
+    border-radius: 3px;
+}
+
+
+/* -----------------------------------------
+   QUICK TIPS
+----------------------------------------- */
+
+.practice-page .instructions-card {
+    padding: 23px;
+}
+
+.practice-page .instructions-card ul {
+    position: relative;
+    z-index: 1;
+    gap: 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.practice-page .instructions-card li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 11px;
+    border: 1px solid var(--practice-border);
+    border-radius: 10px;
+    background: var(--practice-bg);
+    color: var(--practice-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    transition: all .2s ease;
+}
+
+.practice-page .instructions-card li::before {
+    content: "\f00c";
+    display: grid;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    place-items: center;
+    border-radius: 6px;
+    background: rgba(34, 197, 94, .12);
+    color: #22a06b;
+    font-family: "Font Awesome 6 Free";
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.practice-page .instructions-card li::marker {
+    content: "";
+}
+
+.practice-page .instructions-card li:hover {
+    border-color: var(--practice-primary);
+    transform: translateX(3px);
+}
+
+
+/* -----------------------------------------
+   END SESSION BUTTON
+----------------------------------------- */
+
+.practice-page .end-session {
+    min-height: 48px;
+    border: 1px solid rgba(239, 68, 68, .25);
+    border-radius: 12px;
+    background: rgba(239, 68, 68, .07);
+    color: #e56b72;
+    font-weight: 800;
+    transition: all .2s ease;
+}
+
+.practice-page .end-session:hover {
+    border-color: #e56b72;
+    background: rgba(239, 68, 68, .13);
+    color: #e56b72;
+    transform: translateY(-2px);
+}
+
+
+/* -----------------------------------------
+   DARK THEME IMPROVEMENTS
+----------------------------------------- */
+
+[data-theme="dark"] .practice-page .sidebar-card,
+.dark .practice-page .sidebar-card,
+html.dark .practice-page .sidebar-card,
+body.dark .practice-page .sidebar-card {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+[data-theme="dark"] .practice-page .gp-topic-item,
+.dark .practice-page .gp-topic-item,
+html.dark .practice-page .gp-topic-item,
+body.dark .practice-page .gp-topic-item {
+    background: linear-gradient(
+        120deg,
+        #1a2030,
+        #171d2b
+    );
+}
+
+[data-theme="dark"] .practice-page .instructions-card li,
+.dark .practice-page .instructions-card li,
+html.dark .practice-page .instructions-card li,
+body.dark .practice-page .instructions-card li {
+    background: #141b29;
+    border-color: rgba(148, 163, 184, .16);
+}
+
+[data-theme="dark"] .practice-page .gp-palette-button,
+.dark .practice-page .gp-palette-button,
+html.dark .practice-page .gp-palette-button,
+body.dark .practice-page .gp-palette-button {
+    background: #121927;
+}
+
+[data-theme="dark"] .practice-page .gp-palette-button.is-current,
+.dark .practice-page .gp-palette-button.is-current,
+html.dark .practice-page .gp-palette-button.is-current,
+body.dark .practice-page .gp-palette-button.is-current {
+    background: linear-gradient(
+        145deg,
+        #818cf8,
+        #6366f1
+    );
+    color: #fff;
+}
+
+[data-theme="dark"] .practice-page .gp-palette-button.is-correct:not(.is-current),
+.dark .practice-page .gp-palette-button.is-correct:not(.is-current),
+html.dark .practice-page .gp-palette-button.is-correct:not(.is-current),
+body.dark .practice-page .gp-palette-button.is-correct:not(.is-current) {
+    background: #153b2b;
+    color: #86efac;
+}
+
+[data-theme="dark"] .practice-page .gp-palette-button.is-incorrect:not(.is-current),
+.dark .practice-page .gp-palette-button.is-incorrect:not(.is-current),
+html.dark .practice-page .gp-palette-button.is-incorrect:not(.is-current),
+body.dark .practice-page .gp-palette-button.is-incorrect:not(.is-current) {
+    background: #421f28;
+    color: #fca5a5;
+}
+
+
+/* -----------------------------------------
+   RESPONSIVE
+----------------------------------------- */
+
+@media (max-width: 1000px) {
+    .practice-page .practice-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .practice-page .end-session {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .practice-page .practice-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-page .sidebar-card {
+        padding: 19px;
+    }
+
+    .practice-page .gp-topic-item {
+        min-height: 60px;
+    }
+
+    .practice-page .gp-palette-button {
+        min-height: 43px;
+    }
+}
