@@ -2908,3 +2908,107 @@ html[data-theme="dark"] .gp-mock-tests-body
         transition: none;
     }
 }
+/* =========================================================
+   MOCK TEST — ATTEMPT LIMIT ALERT
+   Instructions Page
+   ========================================================= */
+
+.gp-mock-tests-body .attempt-limit-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    padding: 21px 24px;
+    border: 1px solid #efb5b5;
+    border-left: 4px solid #dc4545;
+    border-radius: 15px;
+    background: #fff5f5;
+    color: #252525;
+}
+
+.gp-mock-tests-body .attempt-limit-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #ffe5e5;
+    color: #d83b3b;
+    font-size: 19px;
+}
+
+.gp-mock-tests-body .attempt-limit-content {
+    min-width: 0;
+}
+
+.gp-mock-tests-body .attempt-limit-content h3 {
+    margin: 1px 0 7px;
+    color: #b52d2d;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.gp-mock-tests-body .attempt-limit-content p {
+    margin: 0;
+    color: #745454;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Dark theme */
+
+html[data-theme="dark"] .gp-mock-tests-body .attempt-limit-alert {
+    background: #302020;
+    border-color: #694040;
+    border-left-color: #ed6868;
+    color: #f5eeee;
+}
+
+html[data-theme="dark"] .gp-mock-tests-body .attempt-limit-icon {
+    background: #492929;
+    color: #ff8585;
+}
+
+html[data-theme="dark"] .gp-mock-tests-body .attempt-limit-content h3 {
+    color: #ff9292;
+}
+
+html[data-theme="dark"] .gp-mock-tests-body .attempt-limit-content p {
+    color: #d8baba;
+}
+
+/* Disabled start button */
+
+.gp-mock-tests-body .instruction-start-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+    .gp-mock-tests-body .attempt-limit-alert {
+        gap: 12px;
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .gp-mock-tests-body .attempt-limit-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 16px;
+    }
+
+    .gp-mock-tests-body .attempt-limit-content h3 {
+        font-size: 13px;
+    }
+
+    .gp-mock-tests-body .attempt-limit-content p {
+        font-size: 11px;
+    }
+}

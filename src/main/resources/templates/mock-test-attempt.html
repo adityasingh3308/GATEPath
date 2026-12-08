@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(title='GATEPath | Mock Test', pageCss='mock-test-attempt.css')}">
+</head>
+
+<body class="gp-mock-tests-body">
+
+    <!-- Common Header -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="mock-page mock-attempt-page">
+
+        <!-- Exam Header -->
+        <section class="mock-hero attempt-hero">
+            <div class="mock-hero-content">
+
+                <span class="mock-eyebrow">
+                    <i class="bi bi-pencil-square"></i>
+                    LIVE EXAMINATION
+                </span>
+
+                <h1 th:text="${mockTest.title}">
+                    GATE CSE Full-Length Mock Test
+                </h1>
+
+                <p>
+                    Read each question carefully and manage your time effectively.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Exam Information -->
+        <section class="attempt-info-grid">
+
+            <div class="attempt-info-card">
+                <i class="bi bi-question-circle"></i>
+                <div>
+                    <span>Total Questions</span>
+                    <strong id="totalQuestions"
+                            th:text="${questions != null ? #lists.size(questions) : 0}">
+                        65
+                    </strong>
+                </div>
+            </div>
+
+            <div class="attempt-info-card">
+                <i class="bi bi-check2-circle"></i>
+                <div>
+                    <span>Answered</span>
+                    <strong id="answeredCount">0</strong>
+                </div>
+            </div>
+
+            <div class="attempt-info-card">
+                <i class="bi bi-circle"></i>
+                <div>
+                    <span>Not Answered</span>
+                    <strong id="unansweredCount">0</strong>
+                </div>
+            </div>
+
+            <div class="attempt-info-card timer-card">
+                <i class="bi bi-clock-history"></i>
+                <div>
+                    <span>Time Remaining</span>
+                    <strong id="examTimer">180:00</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Main Examination -->
+        <section class="attempt-layout">
+
+            <!-- Question Panel -->
+            <div class="attempt-question-panel">
+
+                <div class="attempt-panel-header">
+
+                    <div>
+                        <span class="instruction-label">CURRENT QUESTION</span>
+
+                        <h2>
+                            Question
+                            <span id="currentQuestionNumber">1</span>
+                        </h2>
+                    </div>
+
+                    <span class="question-type-badge mcq"
+                          id="questionType">
+                        MCQ
+                    </span>
+
+                </div>
+
+                <div class="attempt-progress">
+                    <div class="attempt-progress-bar"
+                         id="progressBar">
+                    </div>
+                </div>
+
+                <!-- Questions -->
+                <div id="questionContainer">
+
+                    <div th:if="${questions != null and !questions.isEmpty()}"
+                         th:each="question, iter : ${questions}"
+                         class="attempt-question"
+                         th:attr="data-index=${iter.index},
+                                  data-question-id=${question.questionId},
+                                  data-type=${question.questionType}">
+
+                        <div class="question-content">
+
+                            <h3 class="question-text"
+                                th:text="${question.questionText}">
+                                Question text
+                            </h3>
+
+                           
+<!-- MCQ / MSQ Options -->
+<div th:if="${question.questionType == 'MCQ' or question.questionType == 'MSQ'}"
+     class="question-options">
+
+    <div class="question-option"
+         th:if="${question.optionA != null and !question.optionA.isBlank()}">
+
+        <input class="answer-input"
+               th:type="${question.questionType == 'MSQ' ? 'checkbox' : 'radio'}"
+               th:name="'question_' + ${question.questionId}"
+               value="A"
+               th:id="'option_' + ${question.questionId} + '_A'">
+
+        <label th:for="'option_' + ${question.questionId} + '_A'"
+               th:text="${question.optionA}">
+            Option A
+        </label>
+    </div>
+
+    <div class="question-option"
+         th:if="${question.optionB != null and !question.optionB.isBlank()}">
+
+        <input class="answer-input"
+               th:type="${question.questionType == 'MSQ' ? 'checkbox' : 'radio'}"
+               th:name="'question_' + ${question.questionId}"
+               value="B"
+               th:id="'option_' + ${question.questionId} + '_B'">
+
+        <label th:for="'option_' + ${question.questionId} + '_B'"
+               th:text="${question.optionB}">
+            Option B
+        </label>
+    </div>
+
+    <div class="question-option"
+         th:if="${question.optionC != null and !question.optionC.isBlank()}">
+
+        <input class="answer-input"
+               th:type="${question.questionType == 'MSQ' ? 'checkbox' : 'radio'}"
+               th:name="'question_' + ${question.questionId}"
+               value="C"
+               th:id="'option_' + ${question.questionId} + '_C'">
+
+        <label th:for="'option_' + ${question.questionId} + '_C'"
+               th:text="${question.optionC}">
+            Option C
+        </label>
+    </div>
+
+    <div class="question-option"
+         th:if="${question.optionD != null and !question.optionD.isBlank()}">
+
+        <input class="answer-input"
+               th:type="${question.questionType == 'MSQ' ? 'checkbox' : 'radio'}"
+               th:name="'question_' + ${question.questionId}"
+               value="D"
+               th:id="'option_' + ${question.questionId} + '_D'">
+
+        <label th:for="'option_' + ${question.questionId} + '_D'"
+               th:text="${question.optionD}">
+            Option D
+        </label>
+    </div>
+
+</div>
+
+
+                            <!-- NAT Answer -->
+                            <div th:if="${question.questionType == 'NAT'}"
+                                 class="nat-answer-section">
+
+                                <label>
+                                    Enter your numerical answer
+                                </label>
+
+                                <input type="number"
+                                       step="any"
+                                       class="answer-input nat-input"
+                                       placeholder="Enter your answer">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div th:if="${questions == null or questions.isEmpty()}"
+                         class="empty-question-state">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <h3>No Questions Available</h3>
+
+                        <p>
+                            Questions could not be loaded for this examination.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Question Actions -->
+                <div class="attempt-question-actions">
+
+                    <button type="button"
+                            class="attempt-secondary-btn"
+                            id="previousBtn"
+                            onclick="previousQuestion()">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Previous
+
+                    </button>
+
+                    <button type="button"
+                            class="attempt-review-btn"
+                            id="reviewBtn"
+                            onclick="toggleReview()">
+
+                        <i class="bi bi-bookmark"></i>
+                        Mark for Review
+
+                    </button>
+
+                    <button type="button"
+                            class="attempt-primary-btn"
+                            id="nextBtn"
+                            onclick="nextQuestion()">
+
+                        Save & Next
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Question Palette -->
+            <aside class="attempt-sidebar">
+
+                <!-- User Progress -->
+                <div class="attempt-sidebar-card">
+
+                    <div class="attempt-sidebar-heading">
+                        <h2>Question Palette</h2>
+                        <i class="bi bi-grid-3x3-gap"></i>
+                    </div>
+
+                    <div class="attempt-user-progress">
+
+                        <div>
+                            <span class="status-dot answered"></span>
+                            <span>Answered</span>
+                            <strong id="paletteAnswered">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="status-dot not-answered"></span>
+                            <span>Not Answered</span>
+                            <strong id="paletteUnanswered">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="status-dot marked"></span>
+                            <span>Marked for Review</span>
+                            <strong id="paletteMarked">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="question-palette"
+                         id="questionPalette">
+
+                        <button th:each="question, iter : ${questions}"
+                                type="button"
+                                class="palette-question"
+                                th:text="${iter.count}"
+                                th:attr="data-index=${iter.index}"
+                                onclick="goToQuestion(this.dataset.index)">
+                            1
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Legend -->
+                <div class="attempt-sidebar-card">
+
+                    <div class="attempt-sidebar-heading">
+                        <h2>Legend</h2>
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+
+                    <div class="palette-legend">
+
+                        <div>
+                            <span class="status-dot not-visited"></span>
+                            Not Visited
+                        </div>
+
+                        <div>
+                            <span class="status-dot not-answered"></span>
+                            Not Answered
+                        </div>
+
+                        <div>
+                            <span class="status-dot answered"></span>
+                            Answered
+                        </div>
+
+                        <div>
+                            <span class="status-dot marked"></span>
+                            Marked for Review
+                        </div>
+
+                        <div>
+                            <span class="status-dot answered-marked"></span>
+                            Answered & Marked
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Submit -->
+                <div class="attempt-submit-card">
+
+                    <h3>Ready to Submit?</h3>
+
+                    <p>
+                        Review your answers before submitting the examination.
+                    </p>
+
+                    <button type="button"
+                            class="attempt-submit-btn"
+                            onclick="submitTest()">
+
+                        Submit Test
+                        <i class="bi bi-send"></i>
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- Submit Confirmation Modal -->
+<div class="attempt-modal-overlay"
+     id="submitModal"
+     style="display: none;"
+     role="presentation">
+
+    <div class="attempt-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="submitModalTitle"
+         aria-describedby="submitModalDescription">
+
+        <!-- Modal Icon -->
+        <div class="attempt-modal-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+
+        <!-- Heading -->
+        <div class="attempt-modal-heading">
+            <span class="modal-eyebrow">EXAMINATION SUBMISSION</span>
+
+            <h2 id="submitModalTitle">
+                Submit Examination?
+            </h2>
+
+            <p id="submitModalDescription">
+                Are you sure you want to submit your examination?
+                Once submitted, you will not be able to modify your answers.
+            </p>
+        </div>
+
+        <!-- Examination Summary -->
+        <div class="attempt-modal-summary">
+
+            <div class="modal-stat modal-stat-answered">
+                <div class="modal-stat-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div class="modal-stat-content">
+                    <span>Answered</span>
+                    <strong id="modalAnswered">0</strong>
+                </div>
+            </div>
+
+            <div class="modal-stat modal-stat-unanswered">
+                <div class="modal-stat-icon">
+                    <i class="bi bi-circle"></i>
+                </div>
+
+                <div class="modal-stat-content">
+                    <span>Unanswered</span>
+                    <strong id="modalUnanswered">0</strong>
+                </div>
+            </div>
+
+            <div class="modal-stat modal-stat-marked">
+                <div class="modal-stat-icon">
+                    <i class="bi bi-bookmark"></i>
+                </div>
+
+                <div class="modal-stat-content">
+                    <span>Marked for Review</span>
+                    <strong id="modalMarked">0</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Warning -->
+        <div class="attempt-modal-warning">
+            <i class="bi bi-info-circle"></i>
+
+            <span>
+                Please ensure that you have reviewed all your answers
+                before submitting.
+            </span>
+        </div>
+
+        <!-- Actions -->
+        <div class="attempt-modal-actions">
+
+            <button type="button"
+                    class="attempt-secondary-btn"
+                    onclick="closeSubmitModal()">
+
+                <i class="bi bi-arrow-left"></i>
+                Continue Test
+
+            </button>
+
+            <button type="button"
+                    class="attempt-submit-btn"
+                    id="confirmSubmitBtn"
+                    onclick="confirmSubmit()">
+
+                Confirm Submit
+                <i class="bi bi-send-check"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Common Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Common Scripts -->
+    <div th:replace="~{fragments/scripts :: scripts}"></div>
+
+    <!-- Attempt Script -->
+    <script th:src="@{/js/mock-test-attempt.js}"></script>
+
+</body>
+</html>

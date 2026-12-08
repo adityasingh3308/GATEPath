@@ -16,7 +16,10 @@ public class WebSecurityConfig {
             throws Exception {
 
         http
+
+            // Route Authorization
             .authorizeHttpRequests(auth -> auth
+
                 // Public pages and static resources
                 .requestMatchers(
                     "/",
@@ -32,7 +35,7 @@ public class WebSecurityConfig {
                     "/pyqs"
                 ).permitAll()
 
-                // Practice and other protected pages
+                // Protected Practice and Mock Test pages
                 .requestMatchers(
                     "/practice",
                     "/practice/**",
@@ -42,13 +45,18 @@ public class WebSecurityConfig {
                     "/my-progress"
                 ).authenticated()
 
-                // All other routes require authentication
+                // All remaining routes require authentication
                 .anyRequest().authenticated()
             )
+
+            // Login Configuration
             .formLogin(form -> form
                 .loginPage("/login")
                 .permitAll()
             );
+
+        // CSRF protection remains ENABLED by default.
+        // Fetch/AJAX POST requests must send the CSRF token.
 
         return http.build();
     }

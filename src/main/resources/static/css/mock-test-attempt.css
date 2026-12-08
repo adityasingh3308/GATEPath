@@ -1,0 +1,1505 @@
+/* =========================================================
+   GATEPath — Mock Test Examination
+   Monochrome | System Light/Dark | Responsive
+   Existing HTML class names preserved
+========================================================= */
+
+/* System theme */
+:root {
+    color-scheme: light dark;
+    --exam-bg: #f4f4f4;
+    --exam-surface: #ffffff;
+    --exam-surface-soft: #f8f8f8;
+    --exam-text: #171717;
+    --exam-muted: #666666;
+    --exam-border: #d8d8d8;
+    --exam-border-strong: #a3a3a3;
+    --exam-control: #171717;
+    --exam-control-text: #ffffff;
+    --exam-hover: #eeeeee;
+    --exam-selected: #e5e5e5;
+    --exam-shadow: 0 2px 8px rgba(0, 0, 0, 0.045);
+
+    --status-answered: #262626;
+    --status-not-answered: #ffffff;
+    --status-marked: #737373;
+    --status-answered-marked: #404040;
+    --status-not-visited: #e5e5e5;
+
+    --exam-radius: 8px;
+    --exam-focus: 0 0 0 3px rgba(90, 90, 90, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --exam-bg: #111111;
+        --exam-surface: #1b1b1b;
+        --exam-surface-soft: #222222;
+        --exam-text: #f2f2f2;
+        --exam-muted: #a3a3a3;
+        --exam-border: #383838;
+        --exam-border-strong: #666666;
+        --exam-control: #f0f0f0;
+        --exam-control-text: #111111;
+        --exam-hover: #2b2b2b;
+        --exam-selected: #353535;
+        --exam-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+
+        --status-answered: #eeeeee;
+        --status-not-answered: #1b1b1b;
+        --status-marked: #777777;
+        --status-answered-marked: #aaaaaa;
+        --status-not-visited: #303030;
+
+        --exam-focus: 0 0 0 3px rgba(220, 220, 220, 0.2);
+    }
+}
+
+/* Page */
+.gp-mock-tests-body {
+    background: var(--exam-bg);
+    color: var(--exam-text);
+}
+
+.mock-page.mock-attempt-page {
+    width: min(100% - 40px, 1480px);
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    color: var(--exam-text);
+}
+
+/* Neutralize decorative hero styling for an exam-like interface */
+.mock-attempt-page .attempt-hero {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 18px;
+    padding: 22px 26px;
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: var(--exam-radius);
+    box-shadow: none;
+}
+
+.mock-attempt-page .attempt-hero::before,
+.mock-attempt-page .attempt-hero::after {
+    content: none;
+    display: none;
+}
+
+.mock-attempt-page .mock-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.mock-attempt-page .mock-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 9px;
+    color: var(--exam-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.15px;
+}
+
+.mock-attempt-page .mock-hero-content h1 {
+    margin: 0 0 7px;
+    color: var(--exam-text);
+    font-size: clamp(21px, 2.5vw, 28px);
+    line-height: 1.3;
+    font-weight: 750;
+}
+
+.mock-attempt-page .mock-hero-content p {
+    margin: 0;
+    color: var(--exam-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Top information strip */
+.mock-attempt-page .attempt-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 18px;
+}
+
+.mock-attempt-page .attempt-info-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px 16px;
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: var(--exam-radius);
+    box-shadow: none;
+}
+
+.mock-attempt-page .attempt-info-card > i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    color: var(--exam-text);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 6px;
+    font-size: 17px;
+}
+
+.mock-attempt-page .attempt-info-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mock-attempt-page .attempt-info-card span {
+    color: var(--exam-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mock-attempt-page .attempt-info-card strong {
+    color: var(--exam-text);
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.mock-attempt-page .timer-card {
+    border-color: var(--exam-border-strong);
+}
+
+.mock-attempt-page .timer-card strong {
+    font-size: 22px;
+    letter-spacing: 0.4px;
+}
+
+/* Main exam layout */
+.mock-attempt-page .attempt-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 18px;
+}
+
+.mock-attempt-page .attempt-question-panel,
+.mock-attempt-page .attempt-sidebar-card,
+.mock-attempt-page .attempt-submit-card {
+    min-width: 0;
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: var(--exam-radius);
+    box-shadow: none;
+}
+
+/* Question panel */
+.mock-attempt-page .attempt-question-panel {
+    padding: 22px;
+}
+
+.mock-attempt-page .attempt-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 17px;
+}
+
+.mock-attempt-page .instruction-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--exam-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+}
+
+.mock-attempt-page .attempt-panel-header h2 {
+    margin: 0;
+    color: var(--exam-text);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.mock-attempt-page .question-type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    padding: 6px 10px;
+    color: var(--exam-text);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.35px;
+}
+
+/* Progress indicator */
+.mock-attempt-page .attempt-progress {
+    width: 100%;
+    height: 4px;
+    margin: 0 0 24px;
+    overflow: hidden;
+    background: var(--exam-hover);
+    border-radius: 10px;
+}
+
+.mock-attempt-page .attempt-progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--exam-control);
+    border-radius: inherit;
+    transition: width 180ms ease;
+}
+
+/* Question content */
+.mock-attempt-page .attempt-question {
+    display: none;
+    min-height: 310px;
+}
+
+.mock-attempt-page .attempt-question.active,
+.mock-attempt-page .attempt-question[style*="display: block"] {
+    display: block;
+}
+
+.mock-attempt-page .question-content {
+    width: 100%;
+}
+
+.mock-attempt-page .question-text {
+    margin: 0 0 25px;
+    color: var(--exam-text);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+/* MCQ / MSQ options */
+.mock-attempt-page .question-options {
+    display: grid;
+    gap: 11px;
+    margin: 0 0 22px;
+}
+
+.mock-attempt-page .question-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 13px 15px;
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+}
+
+.mock-attempt-page .question-option:hover {
+    background: var(--exam-hover);
+    border-color: var(--exam-border-strong);
+}
+
+.mock-attempt-page .question-option:has(.answer-input:checked) {
+    background: var(--exam-selected);
+    border-color: var(--exam-border-strong);
+}
+
+.mock-attempt-page .question-option .answer-input {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--exam-control);
+    cursor: pointer;
+}
+
+.mock-attempt-page .question-option label {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--exam-text);
+    font-size: 14px;
+    line-height: 1.65;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+/* NAT */
+.mock-attempt-page .nat-answer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 360px;
+    margin: 10px 0 25px;
+}
+
+.mock-attempt-page .nat-answer-section label {
+    color: var(--exam-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.mock-attempt-page .nat-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border-strong);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.mock-attempt-page .nat-input::placeholder {
+    color: var(--exam-muted);
+    opacity: 0.8;
+}
+
+/* Question actions */
+.mock-attempt-page .attempt-question-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--exam-border);
+}
+
+.mock-attempt-page .attempt-question-actions button,
+.mock-attempt-page .attempt-modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--exam-border-strong);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+}
+
+.mock-attempt-page .attempt-secondary-btn {
+    color: var(--exam-text);
+    background: var(--exam-surface);
+}
+
+.mock-attempt-page .attempt-secondary-btn:hover:not(:disabled) {
+    background: var(--exam-hover);
+}
+
+.mock-attempt-page .attempt-review-btn {
+    color: var(--exam-text);
+    background: var(--exam-surface-soft);
+}
+
+.mock-attempt-page .attempt-review-btn:hover {
+    background: var(--exam-hover);
+}
+
+.mock-attempt-page .attempt-primary-btn,
+.mock-attempt-page .attempt-submit-btn {
+    color: var(--exam-control-text);
+    background: var(--exam-control);
+    border-color: var(--exam-control);
+}
+
+.mock-attempt-page .attempt-primary-btn:hover,
+.mock-attempt-page .attempt-submit-btn:hover {
+    opacity: 0.86;
+}
+
+.mock-attempt-page button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+/* Sidebar */
+.mock-attempt-page .attempt-sidebar {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.mock-attempt-page .attempt-sidebar-card {
+    padding: 17px;
+}
+
+.mock-attempt-page .attempt-sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--exam-border);
+}
+
+.mock-attempt-page .attempt-sidebar-heading h2 {
+    margin: 0;
+    color: var(--exam-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.mock-attempt-page .attempt-sidebar-heading > i {
+    color: var(--exam-muted);
+    font-size: 16px;
+}
+
+/* Palette status counts */
+.mock-attempt-page .attempt-user-progress {
+    display: grid;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.mock-attempt-page .attempt-user-progress > div {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    color: var(--exam-muted);
+    font-size: 11px;
+}
+
+.mock-attempt-page .attempt-user-progress strong {
+    color: var(--exam-text);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Palette */
+.mock-attempt-page .question-palette {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mock-attempt-page .palette-question {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px;
+    color: var(--exam-text);
+    background: var(--status-not-answered);
+    border: 1px solid var(--exam-border-strong);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: outline 100ms ease, background 100ms ease;
+}
+
+.mock-attempt-page .palette-question:hover {
+    background: var(--exam-hover);
+}
+
+.mock-attempt-page .palette-question.active,
+.mock-attempt-page .palette-question.current {
+    outline: 2px solid var(--exam-text);
+    outline-offset: 2px;
+}
+
+/* Palette states — JS can apply these classes */
+.mock-attempt-page .palette-question.answered {
+    color: #ffffff;
+    background: var(--status-answered);
+    border-color: var(--status-answered);
+}
+
+@media (prefers-color-scheme: dark) {
+    .mock-attempt-page .palette-question.answered {
+        color: #111111;
+    }
+}
+
+.mock-attempt-page .palette-question.not-answered {
+    color: var(--exam-text);
+    background: var(--status-not-answered);
+}
+
+.mock-attempt-page .palette-question.marked {
+    color: #ffffff;
+    background: var(--status-marked);
+    border-color: var(--status-marked);
+}
+
+.mock-attempt-page .palette-question.answered-marked {
+    color: #111111;
+    background: var(--status-answered-marked);
+    border-color: var(--status-answered-marked);
+}
+
+.mock-attempt-page .palette-question.not-visited {
+    color: var(--exam-muted);
+    background: var(--status-not-visited);
+    border-color: var(--exam-border);
+}
+
+/* Legend dots */
+.mock-attempt-page .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 9px;
+}
+
+.mock-attempt-page .palette-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--exam-muted);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.mock-attempt-page .status-dot {
+    display: inline-block;
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--exam-border-strong);
+    border-radius: 3px;
+}
+
+.mock-attempt-page .status-dot.answered {
+    background: var(--status-answered);
+    border-color: var(--status-answered);
+}
+
+.mock-attempt-page .status-dot.not-answered {
+    background: var(--status-not-answered);
+}
+
+.mock-attempt-page .status-dot.marked {
+    background: var(--status-marked);
+    border-color: var(--status-marked);
+}
+
+.mock-attempt-page .status-dot.answered-marked {
+    background: var(--status-answered-marked);
+    border-color: var(--status-answered-marked);
+}
+
+.mock-attempt-page .status-dot.not-visited {
+    background: var(--status-not-visited);
+}
+
+/* Submit card */
+.mock-attempt-page .attempt-submit-card {
+    padding: 18px;
+}
+
+.mock-attempt-page .attempt-submit-card h3 {
+    margin: 0 0 7px;
+    color: var(--exam-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.mock-attempt-page .attempt-submit-card p {
+    margin: 0 0 15px;
+    color: var(--exam-muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.mock-attempt-page .attempt-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+    color: var(--exam-control-text);
+    background: var(--exam-control);
+    border: 1px solid var(--exam-control);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.mock-attempt-page .attempt-submit-btn:hover {
+    opacity: 0.86;
+}
+
+/* Empty state */
+.mock-attempt-page .empty-question-state {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    min-height: 260px;
+    align-content: center;
+    padding: 25px;
+    color: var(--exam-muted);
+    text-align: center;
+}
+
+.mock-attempt-page .empty-question-state > i {
+    font-size: 30px;
+}
+
+.mock-attempt-page .empty-question-state h3 {
+    margin: 0;
+    color: var(--exam-text);
+    font-size: 17px;
+}
+
+.mock-attempt-page .empty-question-state p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Submit confirmation modal */
+.mock-attempt-page .attempt-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(2px);
+}
+
+.mock-attempt-page .attempt-modal {
+    width: min(100%, 440px);
+    padding: 27px;
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border-strong);
+    border-radius: 9px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+}
+
+.mock-attempt-page .attempt-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+    color: var(--exam-text);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.mock-attempt-page .attempt-modal h2 {
+    margin: 0 0 9px;
+    color: var(--exam-text);
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.mock-attempt-page .attempt-modal > p {
+    margin: 0;
+    color: var(--exam-muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.mock-attempt-page .attempt-modal-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.mock-attempt-page .attempt-modal-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 8px;
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 5px;
+}
+
+.mock-attempt-page .attempt-modal-summary span {
+    color: var(--exam-muted);
+    font-size: 10px;
+}
+
+.mock-attempt-page .attempt-modal-summary strong {
+    color: var(--exam-text);
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+.mock-attempt-page .attempt-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-top: 15px;
+    border-top: 1px solid var(--exam-border);
+}
+
+/* Keyboard focus */
+.mock-attempt-page button:focus-visible,
+.mock-attempt-page input:focus-visible,
+.mock-attempt-page label:focus-visible {
+    outline: none;
+    box-shadow: var(--exam-focus);
+}
+
+.mock-attempt-page input[type="radio"],
+.mock-attempt-page input[type="checkbox"] {
+    accent-color: var(--exam-control);
+}
+
+/* Responsive tablet */
+@media (max-width: 1050px) {
+    .mock-attempt-page .attempt-layout {
+        grid-template-columns: minmax(0, 1fr) 265px;
+        gap: 13px;
+    }
+
+    .mock-attempt-page .attempt-question-panel {
+        padding: 18px;
+    }
+
+    .mock-attempt-page .attempt-info-grid {
+        gap: 9px;
+    }
+
+    .mock-attempt-page .attempt-info-card {
+        padding: 12px;
+    }
+}
+
+/* Responsive mobile */
+@media (max-width: 760px) {
+    .mock-page.mock-attempt-page {
+        width: min(100% - 24px, 600px);
+        padding: 14px 0 28px;
+    }
+
+    .mock-attempt-page .attempt-hero {
+        padding: 18px;
+        margin-bottom: 12px;
+    }
+
+    .mock-attempt-page .attempt-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .mock-attempt-page .attempt-info-card {
+        gap: 9px;
+        padding: 11px;
+    }
+
+    .mock-attempt-page .attempt-info-card > i {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .mock-attempt-page .attempt-info-card strong {
+        font-size: 18px;
+    }
+
+    .mock-attempt-page .timer-card strong {
+        font-size: 19px;
+    }
+
+    .mock-attempt-page .attempt-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .mock-attempt-page .attempt-question-panel {
+        padding: 16px;
+    }
+
+    .mock-attempt-page .attempt-question {
+        min-height: 240px;
+    }
+
+    .mock-attempt-page .question-text {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .mock-attempt-page .attempt-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mock-attempt-page .question-palette {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .mock-attempt-page .attempt-question-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-attempt-page .attempt-question-actions .attempt-review-btn {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .mock-attempt-page .attempt-question-actions button {
+        width: 100%;
+    }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+    .mock-page.mock-attempt-page {
+        width: calc(100% - 18px);
+    }
+
+    .mock-attempt-page .attempt-info-card {
+        padding: 9px;
+    }
+
+    .mock-attempt-page .attempt-info-card span {
+        font-size: 10px;
+    }
+
+    .mock-attempt-page .attempt-info-card strong {
+        font-size: 16px;
+    }
+
+    .mock-attempt-page .attempt-panel-header h2 {
+        font-size: 17px;
+    }
+
+    .mock-attempt-page .question-palette {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .mock-attempt-page .attempt-modal {
+        padding: 20px;
+    }
+
+    .mock-attempt-page .attempt-modal-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .mock-attempt-page .attempt-modal-actions button {
+        width: 100%;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .mock-attempt-page *,
+    .mock-attempt-page *::before,
+    .mock-attempt-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* =========================================================
+   FIXES: manual theme toggle, initial question, left palette
+========================================================= */
+
+/* Support common manual theme attributes/classes used by site togglers. */
+:root:is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode, .dark-theme, .theme-dark),
+body:is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode, .dark-theme, .theme-dark) {
+    color-scheme: dark;
+    --exam-bg: #111111;
+    --exam-surface: #1b1b1b;
+    --exam-surface-soft: #222222;
+    --exam-text: #f2f2f2;
+    --exam-muted: #a3a3a3;
+    --exam-border: #383838;
+    --exam-border-strong: #666666;
+    --exam-control: #f0f0f0;
+    --exam-control-text: #111111;
+    --exam-hover: #2b2b2b;
+    --exam-selected: #353535;
+    --exam-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    --status-answered: #eeeeee;
+    --status-not-answered: #1b1b1b;
+    --status-marked: #777777;
+    --status-answered-marked: #aaaaaa;
+    --status-not-visited: #303030;
+    --exam-focus: 0 0 0 3px rgba(220, 220, 220, 0.2);
+}
+
+:root:is([data-theme="light"], [data-bs-theme="light"], .light, .light-mode, .light-theme, .theme-light),
+body:is([data-theme="light"], [data-bs-theme="light"], .light, .light-mode, .light-theme, .theme-light) {
+    color-scheme: light;
+    --exam-bg: #f4f4f4;
+    --exam-surface: #ffffff;
+    --exam-surface-soft: #f8f8f8;
+    --exam-text: #171717;
+    --exam-muted: #666666;
+    --exam-border: #d8d8d8;
+    --exam-border-strong: #a3a3a3;
+    --exam-control: #171717;
+    --exam-control-text: #ffffff;
+    --exam-hover: #eeeeee;
+    --exam-selected: #e5e5e5;
+    --exam-shadow: 0 2px 8px rgba(0, 0, 0, 0.045);
+    --status-answered: #262626;
+    --status-not-answered: #ffffff;
+    --status-marked: #737373;
+    --status-answered-marked: #404040;
+    --status-not-visited: #e5e5e5;
+    --exam-focus: 0 0 0 3px rgba(90, 90, 90, 0.22);
+}
+
+/* Palette left, examination workspace right on desktop. */
+.mock-attempt-page .attempt-layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+}
+.mock-attempt-page .attempt-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+}
+.mock-attempt-page .attempt-question-panel {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* Show the first question immediately; JS controls later navigation. */
+.mock-attempt-page #questionContainer > .attempt-question:first-child {
+    display: block;
+}
+.mock-attempt-page #questionContainer > .attempt-question:not(:first-child) {
+    display: none;
+}
+.mock-attempt-page #questionContainer > .attempt-question.active,
+.mock-attempt-page #questionContainer > .attempt-question[style*="display: block"] {
+    display: block;
+}
+
+/* Mobile: question first, palette below. */
+@media (max-width: 760px) {
+    .mock-attempt-page .attempt-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .mock-attempt-page .attempt-question-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .mock-attempt-page .attempt-sidebar {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+/* =========================================================
+   GATEPath — Professional Submit Confirmation Modal
+========================================================= */
+
+/* Modal overlay */
+.mock-attempt-page .attempt-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.66);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+/* Modal container */
+.mock-attempt-page .attempt-modal {
+    width: min(100%, 490px);
+    padding: 28px;
+    background: var(--exam-surface);
+    color: var(--exam-text);
+    border: 1px solid var(--exam-border);
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    animation: examModalEnter 180ms ease-out;
+}
+
+@keyframes examModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Warning icon */
+.mock-attempt-page .attempt-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 19px;
+    color: var(--exam-text);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border-strong);
+    border-radius: 9px;
+    font-size: 23px;
+}
+
+/* Heading */
+.mock-attempt-page .attempt-modal-heading {
+    margin-bottom: 22px;
+}
+
+.mock-attempt-page .modal-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--exam-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+}
+
+.mock-attempt-page .attempt-modal-heading h2 {
+    margin: 0 0 10px;
+    color: var(--exam-text);
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.mock-attempt-page .attempt-modal-heading p {
+    margin: 0;
+    color: var(--exam-muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* Statistics */
+.mock-attempt-page .attempt-modal-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 0 0 17px;
+}
+
+.mock-attempt-page .attempt-modal-summary .modal-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    min-height: 105px;
+    padding: 13px 11px;
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 7px;
+}
+
+.mock-attempt-page .modal-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.mock-attempt-page .modal-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mock-attempt-page .modal-stat-content span {
+    color: var(--exam-muted);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.mock-attempt-page .modal-stat-content strong {
+    color: var(--exam-text);
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Unanswered warning emphasis */
+.mock-attempt-page .modal-stat-unanswered {
+    border-color: var(--exam-border-strong) !important;
+}
+
+.mock-attempt-page .modal-stat-unanswered .modal-stat-icon {
+    border-color: var(--exam-border-strong);
+}
+
+/* Warning information */
+.mock-attempt-page .attempt-modal-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px;
+    color: var(--exam-muted);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.mock-attempt-page .attempt-modal-warning i {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--exam-text);
+    font-size: 14px;
+}
+
+/* Footer actions */
+.mock-attempt-page .attempt-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid var(--exam-border);
+}
+
+.mock-attempt-page .attempt-modal-actions button {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mock-attempt-page .attempt-modal-actions .attempt-secondary-btn {
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border-strong);
+}
+
+.mock-attempt-page .attempt-modal-actions .attempt-secondary-btn:hover {
+    background: var(--exam-hover);
+}
+
+.mock-attempt-page .attempt-modal-actions .attempt-submit-btn {
+    color: var(--exam-control-text);
+    background: var(--exam-control);
+    border: 1px solid var(--exam-control);
+}
+
+.mock-attempt-page .attempt-modal-actions .attempt-submit-btn:hover {
+    opacity: 0.85;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .mock-attempt-page .attempt-modal-overlay {
+        padding: 13px;
+    }
+
+    .mock-attempt-page .attempt-modal {
+        padding: 21px 17px;
+    }
+
+    .mock-attempt-page .attempt-modal-heading h2 {
+        font-size: 20px;
+    }
+
+    .mock-attempt-page .attempt-modal-summary {
+        gap: 6px;
+    }
+
+    .mock-attempt-page .attempt-modal-summary .modal-stat {
+        min-height: 98px;
+        padding: 10px 7px;
+    }
+
+    .mock-attempt-page .modal-stat-content span {
+        font-size: 9px;
+    }
+
+    .mock-attempt-page .modal-stat-content strong {
+        font-size: 19px;
+    }
+
+    .mock-attempt-page .attempt-modal-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .mock-attempt-page .attempt-modal {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   GATEPath — Submit Modal FIX
+   Corrected selectors for modal outside main element
+========================================================= */
+
+body.gp-mock-tests-body .attempt-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+body.gp-mock-tests-body .attempt-modal {
+    width: min(100%, 490px);
+    padding: 28px;
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+    animation: examModalEnter 180ms ease-out;
+}
+
+@keyframes examModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+body.gp-mock-tests-body .attempt-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 19px;
+    color: var(--exam-text);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 9px;
+    font-size: 22px;
+}
+
+body.gp-mock-tests-body .attempt-modal-heading {
+    margin-bottom: 21px;
+}
+
+body.gp-mock-tests-body .modal-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--exam-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+}
+
+body.gp-mock-tests-body .attempt-modal-heading h2 {
+    margin: 0 0 9px;
+    color: var(--exam-text);
+    font-size: 23px;
+    font-weight: 750;
+}
+
+body.gp-mock-tests-body .attempt-modal-heading p {
+    margin: 0;
+    color: var(--exam-muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* Statistics */
+body.gp-mock-tests-body .attempt-modal-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 0 0 17px;
+}
+
+body.gp-mock-tests-body .attempt-modal-summary .modal-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+    min-height: 105px;
+    padding: 12px 10px;
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 7px;
+}
+
+body.gp-mock-tests-body .modal-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+body.gp-mock-tests-body .modal-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+body.gp-mock-tests-body .modal-stat-content span {
+    color: var(--exam-muted);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+body.gp-mock-tests-body .modal-stat-content strong {
+    color: var(--exam-text);
+    font-size: 22px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Unanswered emphasis */
+body.gp-mock-tests-body .modal-stat-unanswered {
+    border-color: var(--exam-border-strong) !important;
+}
+
+/* Warning */
+body.gp-mock-tests-body .attempt-modal-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px;
+    color: var(--exam-muted);
+    background: var(--exam-surface-soft);
+    border: 1px solid var(--exam-border);
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+body.gp-mock-tests-body .attempt-modal-warning i {
+    flex-shrink: 0;
+    color: var(--exam-text);
+}
+
+/* Buttons */
+body.gp-mock-tests-body .attempt-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 17px;
+    border-top: 1px solid var(--exam-border);
+}
+
+body.gp-mock-tests-body .attempt-modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.gp-mock-tests-body .attempt-modal-actions .attempt-secondary-btn {
+    color: var(--exam-text);
+    background: var(--exam-surface);
+    border: 1px solid var(--exam-border-strong);
+}
+
+body.gp-mock-tests-body .attempt-modal-actions .attempt-submit-btn {
+    color: var(--exam-control-text);
+    background: var(--exam-control);
+    border: 1px solid var(--exam-control);
+}
+
+body.gp-mock-tests-body .attempt-modal-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body.gp-mock-tests-body .attempt-modal-overlay {
+        padding: 12px;
+    }
+
+    body.gp-mock-tests-body .attempt-modal {
+        padding: 21px 17px;
+    }
+
+    body.gp-mock-tests-body .attempt-modal-heading h2 {
+        font-size: 20px;
+    }
+
+    body.gp-mock-tests-body .attempt-modal-summary {
+        gap: 6px;
+    }
+
+    body.gp-mock-tests-body .attempt-modal-summary .modal-stat {
+        padding: 10px 7px;
+        min-height: 95px;
+    }
+
+    body.gp-mock-tests-body .modal-stat-content span {
+        font-size: 9px;
+    }
+
+    body.gp-mock-tests-body .modal-stat-content strong {
+        font-size: 19px;
+    }
+
+    body.gp-mock-tests-body .attempt-modal-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.gp-mock-tests-body .attempt-modal {
+        animation: none;
+    }
+}

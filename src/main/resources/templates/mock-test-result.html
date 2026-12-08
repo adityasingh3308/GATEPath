@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:replace="~{fragments/head :: head('Mock Test Result', 'mock-test-result.css')}"></th:block>
+</head>
+
+<body class="gp-result-body">
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="gp-result-container">
+
+    <!-- PAGE INTRO -->
+    <section class="gp-result-heading">
+
+        <div>
+            <span class="gp-eyebrow">EXAMINATION REPORT</span>
+
+            <h1>Mock Test Result</h1>
+
+            <p>
+                Your examination has been submitted successfully.
+                Review your performance and analyze your answers.
+            </p>
+        </div>
+
+        <a th:href="@{/mock-tests}" class="gp-back-link">
+            <i class="bi bi-arrow-left"></i>
+            Back to Mock Tests
+        </a>
+
+    </section>
+
+
+    <!-- RESULT OVERVIEW -->
+    <section class="gp-result-overview">
+
+        <div class="gp-overview-main">
+
+            <div class="gp-overview-icon">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+
+            <div>
+                <span class="gp-overview-label">TEST SUBMITTED</span>
+
+                <h2>Examination Completed</h2>
+
+                <p>
+                    Mock Test ID:
+                    <strong th:text="${attempt.id}">1</strong>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="gp-accuracy-card">
+
+            <span>Accuracy</span>
+
+            <strong>
+                <span th:text="${#numbers.formatDecimal(accuracy, 1, 2)}">0.00</span>%
+            </strong>
+
+            <div class="gp-accuracy-track">
+                <div class="gp-accuracy-fill"
+                     th:style="'width:' + ${accuracy} + '%'">
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PERFORMANCE STATISTICS -->
+    <section class="gp-section">
+
+        <div class="gp-section-heading">
+            <div>
+                <span class="gp-eyebrow">PERFORMANCE</span>
+                <h2>Performance Summary</h2>
+                <p>Overview of your examination performance.</p>
+            </div>
+        </div>
+
+        <div class="gp-stat-grid">
+
+            <article class="gp-stat-card gp-stat-total">
+
+                <div class="gp-stat-icon">
+                    <i class="bi bi-ui-checks"></i>
+                </div>
+
+                <span>Total Questions</span>
+
+                <strong th:text="${totalQuestions}">65</strong>
+
+                <small>Questions in this examination</small>
+
+            </article>
+
+
+            <article class="gp-stat-card gp-stat-correct">
+
+                <div class="gp-stat-icon">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <span>Correct Answers</span>
+
+                <strong th:text="${correct}">0</strong>
+
+                <small>Correctly answered questions</small>
+
+            </article>
+
+
+            <article class="gp-stat-card gp-stat-incorrect">
+
+                <div class="gp-stat-icon">
+                    <i class="bi bi-x-lg"></i>
+                </div>
+
+                <span>Incorrect Answers</span>
+
+                <strong th:text="${incorrect}">0</strong>
+
+                <small>Incorrectly answered questions</small>
+
+            </article>
+
+
+            <article class="gp-stat-card gp-stat-unanswered">
+
+                <div class="gp-stat-icon">
+                    <i class="bi bi-dash-circle"></i>
+                </div>
+
+                <span>Unanswered</span>
+
+                <strong th:text="${unanswered}">0</strong>
+
+                <small>Questions left unanswered</small>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- PERFORMANCE BREAKDOWN -->
+    <section class="gp-section">
+
+        <div class="gp-section-heading">
+            <div>
+                <span class="gp-eyebrow">ANALYSIS</span>
+                <h2>Answer Distribution</h2>
+                <p>Understand how your answers were distributed.</p>
+            </div>
+        </div>
+
+        <div class="gp-analysis-card">
+
+            <div class="gp-analysis-bar">
+
+                <div class="gp-bar-correct"
+                     th:style="'width:' +
+                     ${(totalQuestions > 0) ? (correct * 100.0 / totalQuestions) : 0} + '%'">
+                </div>
+
+                <div class="gp-bar-incorrect"
+                     th:style="'width:' +
+                     ${(totalQuestions > 0) ? (incorrect * 100.0 / totalQuestions) : 0} + '%'">
+                </div>
+
+                <div class="gp-bar-unanswered"
+                     th:style="'width:' +
+                     ${(totalQuestions > 0) ? (unanswered * 100.0 / totalQuestions) : 0} + '%'">
+                </div>
+
+            </div>
+
+            <div class="gp-analysis-legend">
+
+                <div>
+                    <span class="gp-legend-dot correct-dot"></span>
+                    Correct
+                    <strong th:text="${correct}">0</strong>
+                </div>
+
+                <div>
+                    <span class="gp-legend-dot incorrect-dot"></span>
+                    Incorrect
+                    <strong th:text="${incorrect}">0</strong>
+                </div>
+
+                <div>
+                    <span class="gp-legend-dot unanswered-dot"></span>
+                    Unanswered
+                    <strong th:text="${unanswered}">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUESTION REVIEW -->
+    <section class="gp-section gp-review-section">
+
+        <div class="gp-section-heading gp-review-heading">
+
+            <div>
+                <span class="gp-eyebrow">DETAILED REVIEW</span>
+                <h2>Question-wise Analysis</h2>
+                <p>
+                    Review your submitted answers and compare them
+                    with the correct answers.
+                </p>
+            </div>
+
+            <span class="gp-question-count">
+                <span th:text="${totalQuestions}">65</span> Questions
+            </span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="gp-empty-state"
+             th:if="${#lists.isEmpty(attemptQuestions)}">
+
+            <i class="bi bi-journal-x"></i>
+
+            <h3>No questions available</h3>
+
+            <p>Question review data could not be found.</p>
+
+        </div>
+
+
+        <!-- QUESTION CARD -->
+        <div class="gp-question-list"
+             th:if="${not #lists.isEmpty(attemptQuestions)}">
+
+            <article class="gp-question-card"
+                     th:each="aq, iterStat : ${attemptQuestions}"
+                     th:with="question=${questionMap[aq.questionId]}">
+
+                <!-- QUESTION HEADER -->
+                <div class="gp-question-header">
+
+                    <div class="gp-question-number">
+                        Q<span th:text="${aq.questionOrder}">1</span>
+                    </div>
+
+                    <div class="gp-question-meta">
+
+                        <span class="gp-subject-tag"
+                              th:if="${question != null
+                              and question.subject != null}"
+                              th:text="${question.subject}">
+                            DBMS
+                        </span>
+
+                        <span class="gp-type-tag"
+                              th:if="${question != null
+                              and question.questionType != null}"
+                              th:text="${question.questionType}">
+                            MCQ
+                        </span>
+
+                    </div>
+
+                    <span class="gp-review-indicator"
+                          th:if="${aq.markedForReview}">
+                        <i class="bi bi-bookmark-fill"></i>
+                        Marked for Review
+                    </span>
+
+                </div>
+
+
+                <!-- QUESTION CONTENT -->
+                <div class="gp-question-content"
+                     th:if="${question != null}">
+
+                    <div class="gp-question-text"
+                         th:text="${question.questionText}">
+                        Question text
+                    </div>
+
+
+                    <!-- OPTIONS -->
+                    <div class="gp-options"
+                         th:if="${question.questionType != null
+                         and (#strings.equalsIgnoreCase(question.questionType, 'MCQ')
+                         or #strings.equalsIgnoreCase(question.questionType, 'MSQ'))}">
+
+                        <div class="gp-option"
+                             th:if="${question.optionA != null}">
+                            <span class="gp-option-label">A</span>
+                            <span th:text="${question.optionA}"></span>
+                        </div>
+
+                        <div class="gp-option"
+                             th:if="${question.optionB != null}">
+                            <span class="gp-option-label">B</span>
+                            <span th:text="${question.optionB}"></span>
+                        </div>
+
+                        <div class="gp-option"
+                             th:if="${question.optionC != null}">
+                            <span class="gp-option-label">C</span>
+                            <span th:text="${question.optionC}"></span>
+                        </div>
+
+                        <div class="gp-option"
+                             th:if="${question.optionD != null}">
+                            <span class="gp-option-label">D</span>
+                            <span th:text="${question.optionD}"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ANSWER DETAILS -->
+                    <div class="gp-answer-comparison">
+
+                        <div class="gp-answer-box gp-selected-answer">
+
+                            <span class="gp-answer-label">
+                                <i class="bi bi-pencil-square"></i>
+                                Your Answer
+                            </span>
+
+                            <strong th:if="${aq.selectedAnswer != null
+                            and !#strings.isEmpty(aq.selectedAnswer)}"
+                                    th:text="${aq.selectedAnswer}">
+                                A
+                            </strong>
+
+                            <strong th:if="${aq.selectedAnswer == null
+                            or #strings.isEmpty(aq.selectedAnswer)}"
+                                    class="gp-not-answered">
+                                Not Answered
+                            </strong>
+
+                        </div>
+
+
+                        <div class="gp-answer-box gp-correct-answer">
+
+                            <span class="gp-answer-label">
+                                <i class="bi bi-check-circle"></i>
+                                Correct Answer
+                            </span>
+
+                            <strong th:if="${question.correctAnswer != null}"
+                                    th:text="${question.correctAnswer}">
+                                B
+                            </strong>
+
+                            <strong th:if="${question.correctAnswer == null}">
+                                Not Available
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NAT RANGE -->
+                    <div class="gp-nat-range"
+                         th:if="${question.natMin != null
+                         or question.natMax != null}">
+
+                        <span>Accepted Numerical Range:</span>
+
+                        <strong>
+                            <span th:text="${question.natMin != null
+                            ? question.natMin : 'Not specified'}"></span>
+
+                            to
+
+                            <span th:text="${question.natMax != null
+                            ? question.natMax : 'Not specified'}"></span>
+                        </strong>
+
+                    </div>
+
+
+                    <!-- EXPLANATION -->
+                    <div class="gp-explanation"
+                         th:if="${question.explanation != null
+                         and !#strings.isEmpty(question.explanation)}">
+
+                        <div class="gp-explanation-heading">
+                            <i class="bi bi-lightbulb"></i>
+                            Solution & Explanation
+                        </div>
+
+                        <p th:text="${question.explanation}">
+                            Explanation appears here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSING QUESTION -->
+                <div class="gp-missing-question"
+                     th:if="${question == null}">
+
+                    <i class="bi bi-exclamation-circle"></i>
+
+                    Question data is currently unavailable.
+
+                    <small th:text="${aq.questionId}"></small>
+
+                </div>
+
+
+                <!-- QUESTION FOOTER -->
+                <div class="gp-question-footer">
+
+                    <span>
+                        Question Marks:
+                        <strong th:text="${aq.marks}">1.0</strong>
+                    </span>
+
+                    <span>
+                        Negative Marks:
+                        <strong th:text="${aq.negativeMarks}">0.0</strong>
+                    </span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM ACTIONS -->
+    <section class="gp-result-actions">
+
+        <div>
+            <h3>Examination Review Completed</h3>
+
+            <p>
+                Continue your preparation and improve your performance
+                in the next mock test.
+            </p>
+        </div>
+
+        <a th:href="@{/mock-tests}" class="gp-primary-button">
+            <i class="bi bi-arrow-repeat"></i>
+            Back to Mock Tests
+        </a>
+
+    </section>
+
+</main>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- Common Scripts -->
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+
+</body>
+</html>

@@ -15,6 +15,7 @@
         <!-- Page Heading -->
         <section class="mock-hero">
             <div class="mock-hero-content">
+
                 <span class="mock-eyebrow">
                     <i class="bi bi-journal-check"></i>
                     EXAM GUIDELINES
@@ -26,23 +27,53 @@
                     Read all instructions carefully before starting your
                     examination.
                 </p>
+
             </div>
         </section>
 
         <section class="instructions-container">
 
+            <!-- Attempt Limit Error -->
+            <div th:if="${errorMessage != null}"
+                 class="attempt-limit-alert"
+                 role="alert">
+
+                <div class="attempt-limit-icon">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                </div>
+
+                <div class="attempt-limit-content">
+
+                    <h3>Attempt Limit Reached</h3>
+
+                    <p th:text="${errorMessage}">
+                        You have used all 2 attempts for this mock test.
+                        No further attempts are available.
+                    </p>
+
+                </div>
+
+            </div>
+
             <!-- Test Information -->
             <div class="instruction-card">
 
                 <div class="instruction-card-heading">
+
                     <div>
-                        <span class="instruction-label">YOUR EXAMINATION</span>
-                        <h2 th:text="${mockTest.title}">GATE Full-Length Mock Test</h2>
+                        <span class="instruction-label">
+                            YOUR EXAMINATION
+                        </span>
+
+                        <h2 th:text="${mockTest.title}">
+                            GATE Full-Length Mock Test
+                        </h2>
                     </div>
 
                     <span class="instruction-icon">
                         <i class="bi bi-clipboard-data"></i>
                     </span>
+
                 </div>
 
                 <p class="instruction-description"
@@ -54,35 +85,58 @@
 
                     <div class="mock-stat">
                         <i class="bi bi-question-circle"></i>
+
                         <span class="stat-value"
-                              th:text="${mockTest.totalQuestions}">65</span>
-                        <span class="stat-label">Questions</span>
+                              th:text="${mockTest.totalQuestions}">
+                            65
+                        </span>
+
+                        <span class="stat-label">
+                            Questions
+                        </span>
                     </div>
 
                     <div class="mock-stat">
                         <i class="bi bi-clock"></i>
+
                         <span class="stat-value"
                               th:text="${mockTest.durationMinutes} + ' min'">
                             180 min
                         </span>
-                        <span class="stat-label">Duration</span>
+
+                        <span class="stat-label">
+                            Duration
+                        </span>
                     </div>
 
                     <div class="mock-stat">
                         <i class="bi bi-award"></i>
+
                         <span class="stat-value"
-                              th:text="${mockTest.totalMarks}">100</span>
-                        <span class="stat-label">Total Marks</span>
+                              th:text="${mockTest.totalMarks}">
+                            100
+                        </span>
+
+                        <span class="stat-label">
+                            Total Marks
+                        </span>
                     </div>
 
                     <div class="mock-stat">
                         <i class="bi bi-arrow-repeat"></i>
+
                         <span class="stat-value"
-                              th:text="${mockTest.maxAttempts}">2</span>
-                        <span class="stat-label">Maximum Attempts</span>
+                              th:text="${mockTest.maxAttempts}">
+                            2
+                        </span>
+
+                        <span class="stat-label">
+                            Maximum Attempts
+                        </span>
                     </div>
 
                 </div>
+
             </div>
 
             <!-- Exam Pattern -->
@@ -96,19 +150,25 @@
                 <div class="exam-pattern-list">
 
                     <div class="exam-pattern-item">
+
                         <div class="pattern-number">01</div>
+
                         <div>
                             <h3>General Aptitude</h3>
                             <p>10 Questions</p>
                         </div>
+
                     </div>
 
                     <div class="exam-pattern-item">
+
                         <div class="pattern-number">02</div>
+
                         <div>
                             <h3>Core Computer Science</h3>
                             <p>55 Questions</p>
                         </div>
+
                     </div>
 
                 </div>
@@ -117,6 +177,7 @@
                     The examination contains a total of 65 questions.
                     Questions may include MCQ, MSQ and NAT formats.
                 </p>
+
             </div>
 
             <!-- General Instructions -->
@@ -176,6 +237,7 @@
                     </li>
 
                 </ol>
+
             </div>
 
             <!-- Question Types -->
@@ -189,30 +251,48 @@
                 <div class="question-type-list">
 
                     <div class="question-type-item">
-                        <span class="question-type-badge mcq">MCQ</span>
+
+                        <span class="question-type-badge mcq">
+                            MCQ
+                        </span>
+
                         <div>
                             <h3>Multiple Choice Questions</h3>
                             <p>Select one correct option.</p>
                         </div>
+
                     </div>
 
                     <div class="question-type-item">
-                        <span class="question-type-badge msq">MSQ</span>
+
+                        <span class="question-type-badge msq">
+                            MSQ
+                        </span>
+
                         <div>
                             <h3>Multiple Select Questions</h3>
                             <p>Select all applicable correct options.</p>
                         </div>
+
                     </div>
 
                     <div class="question-type-item">
-                        <span class="question-type-badge nat">NAT</span>
+
+                        <span class="question-type-badge nat">
+                            NAT
+                        </span>
+
                         <div>
                             <h3>Numerical Answer Type</h3>
-                            <p>Enter your numerical answer in the input field.</p>
+                            <p>
+                                Enter your numerical answer in the input field.
+                            </p>
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
 
             <!-- Question Status Guide -->
@@ -256,6 +336,7 @@
                     </div>
 
                 </div>
+
             </div>
 
             <!-- Marking and Submission -->
@@ -288,6 +369,7 @@
                     </li>
 
                 </ul>
+
             </div>
 
             <!-- Important Notice -->
@@ -299,6 +381,7 @@
 
                 <div>
                     <h3>Before You Begin</h3>
+
                     <p>
                         Make sure you have a stable internet connection
                         and enough uninterrupted time to complete the test.
@@ -308,24 +391,42 @@
 
             </div>
 
-            <!-- Start Test -->
+            <!-- Start Test Actions -->
             <div class="instruction-actions">
 
                 <a th:href="@{/mock-tests}"
                    class="instruction-back-btn">
+
                     <i class="bi bi-arrow-left"></i>
                     Back to Mock Tests
+
                 </a>
 
-                <form th:action="@{/mock-tests/{id}/start(id=${mockTest.id})}"
+                <!-- Available only when attempt limit is not reached -->
+                <form th:if="${errorMessage == null}"
+                      th:action="@{/mock-tests/{id}/start(id=${mockTest.id})}"
                       method="post">
 
-                    <button type="submit" class="instruction-start-btn">
+                    <button type="submit"
+                            class="instruction-start-btn">
+
                         Start Examination
                         <i class="bi bi-arrow-right"></i>
+
                     </button>
 
                 </form>
+
+                <!-- Disabled when attempt limit is reached -->
+                <button th:if="${errorMessage != null}"
+                        type="button"
+                        class="instruction-start-btn"
+                        disabled>
+
+                    Attempts Exhausted
+                    <i class="bi bi-lock-fill"></i>
+
+                </button>
 
             </div>
 
