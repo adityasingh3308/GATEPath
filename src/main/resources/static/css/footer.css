@@ -1,26 +1,32 @@
 
 /* =========================================================
-   GATEPath - Premium Common Footer
-   ========================================================= */
+   GATEPath - Premium Footer
+   Compatible with Existing HTML
+========================================================= */
 
 .app-footer {
     position: relative;
     width: 100%;
-    margin-top: 48px;
-    padding: 38px 0 22px;
+    max-width: 100%;
+    margin: 48px 0 0;
+    padding: 38px 0 26px;
+    box-sizing: border-box;
     overflow: hidden;
+
     background: var(--surface, #ffffff);
     color: var(--text, #1b1b32);
+
     border-top: 1px solid var(--border, #e9e8f2);
+
     font-family: 'Inter', sans-serif;
-    box-sizing: border-box;
+
     transition:
-        background-color 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease;
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
 }
 
-/* Subtle purple accent */
+/* Top gradient line */
 .app-footer::before {
     content: "";
     position: absolute;
@@ -28,7 +34,7 @@
     left: 8%;
     width: 84%;
     height: 2px;
-    border-radius: 0 0 5px 5px;
+
     background: linear-gradient(
         90deg,
         transparent,
@@ -36,42 +42,60 @@
         #a78bfa,
         transparent
     );
-    opacity: 0.8;
+
+    opacity: .75;
 }
 
-.app-footer .container-fluid {
+/* Main container */
+.app-footer > .container-fluid {
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 clamp(20px, 5%, 65px);
+    padding: 0 clamp(24px, 5%, 65px);
+    box-sizing: border-box;
 }
 
-/* Three-column layout */
+/* =========================================================
+   MAIN THREE COLUMN LAYOUT
+========================================================= */
+
 .app-footer > .container-fluid > .row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    display: grid !important;
+    grid-template-columns: 1fr 1.2fr 1fr;
     align-items: center;
-    gap: 28px 20px;
-    margin: 0;
+
+    gap: 25px 35px;
+    margin: 0 !important;
 }
 
 .app-footer > .container-fluid > .row > div {
-    width: auto;
+    width: auto !important;
+    max-width: none !important;
     min-width: 0;
-    padding: 0;
+    padding: 0 !important;
+    margin: 0;
 }
 
-/* Brand section */
+/* =========================================================
+   BRAND SECTION
+========================================================= */
+
+.app-footer > .container-fluid > .row > div:first-child {
+    text-align: left;
+}
+
 .app-footer .fw-bold {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 2px;
-    margin-bottom: 5px !important;
+    gap: 8px;
+
+    margin-bottom: 7px !important;
+
     color: var(--text, #1b1b32);
     font-size: 21px;
     font-weight: 800;
-    letter-spacing: -0.7px;
+    letter-spacing: -.6px;
 }
 
 .app-footer .fw-bold i {
@@ -80,112 +104,179 @@
 }
 
 .app-footer .text-body-secondary {
-    color: var(--muted, #6e7087) !important;
+    display: block;
+    color: var(--muted, #77798e) !important;
     font-size: 12px;
+    line-height: 1.6;
 }
 
 .app-footer .small {
-    margin-top: 10px !important;
-    color: var(--muted, #6e7087);
+    display: block;
+    margin-top: 8px !important;
+
+    color: var(--muted, #77798e);
     font-size: 11px;
+    line-height: 1.6;
 }
 
-/* Section headings */
+/* =========================================================
+   QUICK LINKS
+========================================================= */
+
+.app-footer > .container-fluid > .row > div:nth-child(2) {
+    text-align: center;
+}
+
 .app-footer .fw-semibold {
     margin-bottom: 13px !important;
+
     color: var(--text, #1b1b32);
     font-size: 13px;
     font-weight: 750;
 }
 
-/* Quick links */
-.app-footer .col-lg-4:nth-child(2) {
-    text-align: center;
-}
-
-.app-footer .col-lg-4:nth-child(2) a {
+.app-footer > .container-fluid > .row > div:nth-child(2) a {
     display: inline-block;
+
     margin: 4px 7px;
-    color: var(--muted, #6e7087);
+    padding: 2px 0;
+
+    color: var(--muted, #77798e);
     font-size: 12px;
     font-weight: 500;
+
     text-decoration: none;
-    transition: color 0.2s ease, transform 0.2s ease;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
 }
 
-.app-footer .col-lg-4:nth-child(2) a:hover {
+.app-footer > .container-fluid > .row > div:nth-child(2) a:hover {
     color: var(--primary, #6558e8);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
-/* Social section */
-.app-footer .col-lg-4:last-child {
+/* =========================================================
+   SOCIAL SECTION
+========================================================= */
+
+.app-footer > .container-fluid > .row > div:last-child {
     text-align: right;
 }
 
-.app-footer .col-lg-4:last-child a {
+/* Social heading */
+.app-footer > .container-fluid > .row > div:last-child .fw-semibold {
+    text-align: right;
+    margin-bottom: 13px !important;
+}
+
+/* Social icon wrapper */
+.app-footer .footer-social-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+}
+
+/* Individual social icons */
+.app-footer .footer-social-links a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    margin-left: 7px;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+
     border: 1px solid var(--border, #e9e8f2);
     border-radius: 50%;
-    background: var(--surface-secondary, #f8f8ff);
-    color: var(--muted, #6e7087);
+
+    background: var(--surface-secondary, #f7f7fc);
+    color: var(--muted, #77798e);
+
+    font-size: 17px;
+    line-height: 1;
+
     text-decoration: none;
+
     transition:
-        transform 0.2s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
 
-.app-footer .col-lg-4:last-child a i {
-    font-size: 16px;
+.app-footer .footer-social-links a i {
+    font-size: 17px;
+    line-height: 1;
 }
 
-.app-footer .col-lg-4:last-child a:hover {
-    transform: translateY(-3px);
-    border-color: var(--primary, #6558e8);
-    background: var(--primary, #6558e8);
+.app-footer .footer-social-links a:hover {
     color: #ffffff;
+    background: var(--primary, #6558e8);
+    border-color: var(--primary, #6558e8);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 5px 15px rgba(101, 88, 232, .20);
 }
 
-/* Tablet */
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
 @media (max-width: 991.98px) {
+
     .app-footer {
-        padding-top: 32px;
+        padding: 34px 0 26px;
     }
 
     .app-footer > .container-fluid > .row {
         grid-template-columns: 1fr 1fr;
-        gap: 28px 18px;
+        gap: 28px 24px;
     }
 
-    .app-footer .col-lg-4:first-child {
+    /* Brand */
+    .app-footer > .container-fluid > .row > div:first-child {
         text-align: left;
     }
 
-    .app-footer .col-lg-4:nth-child(2) {
+    /* Quick links */
+    .app-footer > .container-fluid > .row > div:nth-child(2) {
         text-align: right;
     }
 
-    .app-footer .col-lg-4:last-child {
+    /* Social section */
+    .app-footer > .container-fluid > .row > div:last-child {
         grid-column: 1 / -1;
         text-align: center;
     }
-}
 
-/* Mobile */
-@media (max-width: 575.98px) {
-    .app-footer {
-        margin-top: 32px;
-        padding: 30px 0 22px;
+    .app-footer > .container-fluid > .row > div:last-child .fw-semibold {
+        text-align: center;
     }
 
-    .app-footer .container-fluid {
+    .app-footer .footer-social-links {
+        justify-content: center;
+    }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .app-footer {
+        margin-top: 32px;
+        padding: 30px 0 24px;
+    }
+
+    .app-footer > .container-fluid {
         padding: 0 20px;
     }
 
@@ -194,10 +285,8 @@
         gap: 25px;
     }
 
-    .app-footer .col-lg-4:first-child,
-    .app-footer .col-lg-4:nth-child(2),
-    .app-footer .col-lg-4:last-child {
-        grid-column: auto;
+    /* Brand */
+    .app-footer > .container-fluid > .row > div:first-child {
         text-align: center;
     }
 
@@ -205,45 +294,62 @@
         justify-content: center;
     }
 
-    .app-footer .col-lg-4:nth-child(2) a {
+    /* Quick links */
+    .app-footer > .container-fluid > .row > div:nth-child(2) {
+        text-align: center;
+    }
+
+    .app-footer > .container-fluid > .row > div:nth-child(2) a {
         margin: 4px 6px;
     }
 
-    .app-footer .col-lg-4:last-child a {
-        width: 36px;
-        height: 36px;
-        margin: 0 4px;
+    /* Social */
+    .app-footer > .container-fluid > .row > div:last-child {
+        grid-column: auto;
+        text-align: center;
+    }
+
+    .app-footer > .container-fluid > .row > div:last-child .fw-semibold {
+        text-align: center;
+    }
+
+    .app-footer .footer-social-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .app-footer .footer-social-links a {
+        width: 40px;
+        height: 40px;
     }
 }
 
-/* Reduced motion */
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .app-footer > .container-fluid {
+        padding: 0 14px;
+    }
+
+    .app-footer > .container-fluid > .row > div:nth-child(2) a {
+        margin: 4px 5px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .app-footer *,
     .app-footer *::before,
     .app-footer *::after {
         transition: none !important;
-        transform: none !important;
+        animation: none !important;
     }
-}
-
-/* Move social icons slightly to the right */
-.app-footer .col-lg-4:last-child > a {
-    position: relative;
-    left: 52px;
-}
-/* Fix footer width on Syllabus page */
-.app-footer {
-    width: 100%;
-    max-width: none;
-    margin-left: 0;
-    margin-right: 0;
-    box-sizing: border-box;
-}
-
-.app-footer > .container-fluid {
-    width: 100%;
-    max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
 }
