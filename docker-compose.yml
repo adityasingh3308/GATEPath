@@ -1,0 +1,30 @@
+
+services:
+  gatepath:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: gatepath-app
+
+    ports:
+      - "2005:2005"
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+      # TiDB Cloud
+      DB_HOST: gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+      DB_PORT: 4000
+      DB_NAME: gatepath
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+      # Application
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:2005}
+
+      # Email
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_APP_PASSWORD: ${MAIL_APP_PASSWORD:-}
+
+    restart: unless-stopped
